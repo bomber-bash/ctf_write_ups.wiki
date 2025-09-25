@@ -110,10 +110,24 @@ What .info domain shared IPs with domain clan.io?
 * We can use the same variable we created in the previous question but look into the PassiveDns table.
 * Threat actors will use the same ip but flux it with various domains. 
 
+The login activity exhibited by the user agent above is an example of this attack (2 words)?
+* password spray
 
+Which password (hash) was used in failed login attempts against 40 unique accounts?
+* 1a594fcb-ac60-6f03-bea6-39dd3fdba026
+* `AuthenticationEvents
+| where result == "Failed Login"
+| summarize UserCount = dcount(username) by password_hash`
 
+We can pivot off of the IPs we can find by looking at the PassiveDNS results associated with the domain swindled.bio. One of these IP addresses had inbound network requests to our network and was searching specific terms as seen in their web requests.
+Looking at their web requests, what terms are they looking for on the company website?
+* research priorities
 
+One user was targeted at 21:52 on 2022-01-07 from the IP identified in (2a). Which actor domain was used to initially target this user via phishing?
+* activists.tk
 
+Who was the IT associate targeted using the domain identified in question 6?
+* Blake Welsh
 
 
 
