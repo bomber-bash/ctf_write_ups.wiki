@@ -10,13 +10,93 @@ Getting to know the tables and data
 * First we have to know about the company we are trying to defend and its overall infrastructure. 
     *Envolve is a med-tech startup with goals of designing a flexible vaccine.
     * There is a potential phishing campaign and there is a alert that someone clicked the malicious domain. 
+
 * Now we have to become familiar with the logs made available to us.
+    
     * On the top of dashboard we can click the "About Data" tab to show information about the tables.
 <img width="817" height="645" alt="Screenshot from 2025-09-25 14-19-08" src="https://github.com/user-attachments/assets/58066af8-f68e-483e-99cd-58498aae0c6b" />
 
     * Additionally we can do a `.show tables` query
 <img width="656" height="752" alt="Screenshot from 2025-09-25 14-20-56" src="https://github.com/user-attachments/assets/9cef65ac-c827-4dd1-814c-7b851738f752" />
+    
     *Lastly to see the data without using too much compute power we can do a `take 10` for our desired table. 
+
+Section 2
+
+Which user has the file named ResearchBibliographyGenerator.zip on their machine?
+* Looking at our table descriptions for FileCreationEvents we can start with this.
+     * `FileCreationEvents
+        | where filename has "ResearchBibliographyGenerator.zip"
+        | join kind=inner   Employees on hostname`
+     * the `join` line will join the tables so that we can easily pull the users name. 
+
+When did the user from question 1 download ResearchBibliographyGenerator.zip?
+* The query will also have the timestamp but we will need to reformat it so it matches the expected input.
+
+What domain did the user download the file from?
+* Here we can look at the 'Emails` tables to look for the link column that has the token 'ResearchBibliographyGenerator.zip'
+* Additionally we can also filter for the targeted user to be the recipient.
+* We got a hit! Its important to keep notes like the email of the sender and domains/urls/attachments/recipients in the emails.
+
+Let's look at emails sharing the same subject as the mail in question 3a. What other domains were seen in the links?
+* deprived.tech
+
+Who was the email in question 3 sent by?
+* john-n-johnmoderno@yahoo.com
+
+What was the subject of the email in question 3?
+* Research opportunties! Apply today
+
+What “interview” themed subject was sent by an actor-controlled email address associated with the email in question 3?
+* Interview Request - Recent research article
+
+Which “fda” themed email address sent an email with the subject from question 3d?
+* pfizar.fda@hotmail.com
+
+
+What other .science domain is closely associated via Passive DNS to this cluster of activity and the domain used to deliver ResearchBibliographyGenerator.zip?
+* This time we will look into the `PassiveDNS` and storing list of ip's associated with domain of the previous question and using that list to look for more domains. 
+* Now we have 2 potentially malicious domains. 
+
+Which .dll file was dropped on the victim machine shortly after the user downloaded the zip: ResearchBibliographyGenerator.zip?
+* On the `ProcessEvents` table we can filter for our target hostname and events that occured after downloading the .zip file from the malicious domain.
+*  Here we see various commands the are in line with enumeration and malicious activety like `whoami`, `ipconfig`, `mimikatz`, procdump for lsass, `copy` and `curl` commands to a pastebin site. 
+* Additionally we can grab the `parent_process_name` and the parent `parent_process_hash` to see which other users were hit, and there were many. 
+
+Which six letter reconnaissance command was executed on the machine of the user that loaded the implant from question 5?
+* `whoami`
+
+What IP address does the DLL from question 5 beacon to?
+* 199.57.49.250
+
+The DLL file from question 5 is observed on VirusTotal under what file name?
+* S4ZD8JVW.dat
+* This is just a test file but we are proceeding with this invesctigation as if it were real (https://www.eicar.org/download-anti-malware-testfile/) 
+
+What is the domain name of the legitimate service the adversary used to exfiltrate data from the victim machine?
+* pastebin.com
+
+Section 3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
