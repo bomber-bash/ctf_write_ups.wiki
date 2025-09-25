@@ -77,6 +77,54 @@ What is the domain name of the legitimate service the adversary used to exfiltra
 * pastebin.com
 
 Section 3
+How many emails contained the domain clan.io
+* looking at link column in the Email table we can use the 'has' operator to look for the token "clan.io"
+* We have an interesting promotion subject line and sender, and two employees received this link. 
+<img width="1147" height="393" alt="Screenshot from 2025-09-25 15-49-19" src="https://github.com/user-attachments/assets/1a5c44b5-c7aa-49a3-a83d-5f02d9e63bc6" />
+
+What email address sent the domain clan.io?
+* gaara@qq.com
+* This sender also sent various emails to other employees with different links and all of the subject lines being Naruto (anime) based.
+
+What was the subject line of the emails containing the domain clan.io?
+* 50% discount on Naruto anime this weekend
+
+What is the name of the user who clicked on the clan.io link?
+* Erica Wilson
+* without joining we have to look across multiple tables like the "Emails", "Employees", and finally the "OutboundBrowsing" to get the relevant values to find who initiated an oubound click the malicious link in the email. 
+* `OutboundBrowsing
+| where src_ip == "192.168.2.19" or src_ip == "192.168.1.219"
+| where url has "clan.io"`, two ips that were associated with the malicious emails.
+
+What actor IP was used to compromise the account of the user identified in question 1d?
+* 223.80.243.56
+* We will have to look across info of various tables again, "PassiveDns", and "AuthenticationEvents".
+* From PassiveDns we can gather all of the associated ips of "Clan.io" then use those ips to see who logged in as Erica Wilson.
+<img width="1182" height="760" alt="Screenshot from 2025-09-25 16-07-08" src="https://github.com/user-attachments/assets/34374f7a-25d0-4889-bc47-10aa19c033e9" />
+
+How many accounts did the actor compromise using the IP identified in question 2?
+* 8
+
+What .info domain shared IPs with domain clan.io?
+* arbiters-tail.info
+* We can use the same variable we created in the previous question but look into the PassiveDns table.
+* Threat actors will use the same ip but flux it with various domains. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
